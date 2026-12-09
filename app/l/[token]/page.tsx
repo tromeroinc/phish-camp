@@ -170,8 +170,9 @@ export default function LandingSimulacro() {
               <ul>
                 <li>La dirección del sitio <strong>no era</strong> <em>accounts.google.com</em>.</li>
                 <li>Tipografía y campos toscos (Times New Roman): Google no se ve así.</li>
-                <li>Un correo institucional pedía tu <strong>usuario y contraseña de Google</strong>.</li>
-                <li>Errores de redacción (por ejemplo, &quot;seción&quot;) y urgencia para actuar.</li>
+                <li>Un correo generaba <strong>urgencia artificial</strong>: una fecha límite corta y la amenaza de suspender tu cuenta.</li>
+                <li>Te pedía <strong>validar tu cuenta ingresando tu usuario y contraseña de Google</strong>, algo que TICS nunca solicita por correo.</li>
+                <li>El enlace apuntaba a un dominio que <strong>no es</strong> el portal oficial de la institución.</li>
               </ul>
               <p><strong>Qué hacer la próxima vez:</strong> no ingreses tus credenciales,
               verifica el remitente y reporta el correo a la Mesa de Ayuda / TICS.</p>
