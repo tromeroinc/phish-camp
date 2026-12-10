@@ -139,49 +139,52 @@ export default function LandingSimulacro() {
         * { box-sizing: border-box; }
         html, body { margin: 0; min-height: 100%; }
 
-        /* ===== Login falso (tosco, Times New Roman) ===== */
-        body.modo-login { font-family: var(--serif); background: #ffffff; color: #202020; }
-        .wrap { width: 100%; max-width: 380px; text-align: center; margin: 0 auto; padding: 40px 16px; }
-        .logo { font-size: 34px; font-weight: bold; letter-spacing: 1px; margin: 6px 0 18px; }
-        .logo .b1 { color: #3b6fd6; } .logo .r { color: #d53a2f; }
-        .logo .y { color: #e8b50a; } .logo .b2 { color: #3b6fd6; } .logo .g { color: #3a8f46; }
-        h1 { font-size: 22px; font-weight: normal; margin: 0 0 6px; }
-        .sub { font-size: 15px; color: #555; margin: 0 0 22px; }
-        .card {
-          border: 2px solid #999; background: #f2f2f2;
-          padding: 22px 20px 18px; box-shadow: 3px 3px 0 #cccccc;
+        /* ===== Login falso (estilo Google actual, correo + contraseña en una sola ventana) ===== */
+        body.modo-login { font-family: 'Google Sans', Roboto, Arial, sans-serif; background: #ffffff; color: #202124; }
+        .goog-wrap { width: 100%; max-width: 460px; margin: 0 auto; padding: 48px 16px 90px; }
+        .goog-card {
+          border: 1px solid #dadce0; border-radius: 28px; background: #fff;
+          padding: 48px 40px 36px;
         }
-        .avatar {
-          width: 72px; height: 72px; border-radius: 50%;
-          background: #dcdcdc; border: 2px solid #b5b5b5;
-          margin: 0 auto 16px; position: relative; overflow: hidden;
+        .goog-logo { margin-bottom: 16px; }
+        .goog-title { font-size: 24px; font-weight: 400; color: #202124; margin: 0 0 8px; }
+        .goog-sub { font-size: 16px; font-weight: 400; color: #202124; margin: 0 0 32px; }
+        .goog-field { position: relative; margin: 0 0 22px; }
+        .goog-field label {
+          position: absolute; top: -8px; left: 12px; background: #fff; padding: 0 4px;
+          font-size: 12px; color: #5f6368;
         }
-        .avatar::before {
-          content: ""; position: absolute; top: 14px; left: 50%; transform: translateX(-50%);
-          width: 24px; height: 24px; border-radius: 50%; background: #9a9a9a;
+        .goog-field input {
+          width: 100%; font-family: Roboto, Arial, sans-serif; font-size: 16px; padding: 13px 15px;
+          color: #202124; background: #ffffff; border: 1px solid #dadce0; border-radius: 4px; outline: none;
+          box-sizing: border-box;
         }
-        .avatar::after {
-          content: ""; position: absolute; bottom: -18px; left: 50%; transform: translateX(-50%);
-          width: 46px; height: 40px; border-radius: 50%; background: #9a9a9a;
+        .goog-field input:focus { border: 2px solid #1a73e8; padding: 12px 14px; }
+        .goog-forgot { display: block; font-size: 14px; font-weight: 500; color: #1a73e8; text-decoration: none; margin: 0 0 24px; }
+        .goog-forgot:hover { text-decoration: underline; }
+        .goog-note { font-size: 14px; color: #5f6368; line-height: 1.5; margin: 24px 0 0; }
+        .goog-note a { color: #1a73e8; text-decoration: none; }
+        .goog-note a:hover { text-decoration: underline; }
+        .goog-actions { display: flex; align-items: center; justify-content: space-between; margin-top: 32px; }
+        .goog-link-btn {
+          background: none; border: none; font-family: Roboto, Arial, sans-serif; font-size: 14px;
+          font-weight: 500; color: #1a73e8; cursor: pointer; padding: 10px 12px;
         }
-        .field { text-align: left; margin: 0 0 12px; }
-        .field input[type="text"], .field input[type="password"] {
-          width: 100%; font-family: var(--serif); font-size: 16px; padding: 7px 8px;
-          color: #111; background: #ffffff; border: 2px solid #8a8a8a; border-radius: 0;
-          box-shadow: inset 2px 2px 2px rgba(0,0,0,0.22); outline: none;
+        .goog-link-btn:hover { background: rgba(26,115,232,0.04); border-radius: 4px; }
+        .goog-primary-btn {
+          background: #1a73e8; color: #fff; border: none; border-radius: 4px;
+          font-family: Roboto, Arial, sans-serif; font-size: 14px; font-weight: 500;
+          padding: 10px 24px; cursor: pointer;
         }
-        .field input::placeholder { color: #888; font-style: italic; }
-        .btn {
-          font-family: var(--serif); font-size: 16px; color: #ffffff; background: #4a6fd0;
-          border: 3px outset #6f8fe0; border-radius: 0; padding: 7px 18px; margin: 6px 0 14px; cursor: pointer;
+        .goog-primary-btn:hover { background: #1765cc; }
+        .goog-page-footer {
+          max-width: 460px; margin: 0 auto; display: flex; align-items: center;
+          justify-content: space-between; padding: 0 16px; font-size: 12px; color: #5f6368;
         }
-        .btn:active { border-style: inset; }
-        .row { display: flex; align-items: center; justify-content: space-between; font-size: 13px; color: #444; }
-        .row label { display: flex; align-items: center; gap: 6px; }
-        .wrap a { color: #2a4bbd; text-decoration: none; }
-        .wrap a:hover { text-decoration: underline; }
-        .foot { margin-top: 20px; font-size: 13px; color: #555; }
-        .svc { margin-top: 10px; font-size: 11px; letter-spacing: 2px; color: #9a9a9a; }
+        .goog-page-footer select { border: none; background: none; font-size: 12px; color: #5f6368; }
+        .goog-page-footer nav { display: flex; gap: 24px; }
+        .goog-page-footer a { color: #5f6368; text-decoration: none; }
+        .goog-page-footer a:hover { text-decoration: underline; }
 
         /* ===== Concientización (sans-serif, institucional) ===== */
         body.modo-aviso { font-family: Calibri, Candara, Segoe, 'Segoe UI', Optima, Arial, sans-serif; background: #FBF6EC; color: #3A3732; }
@@ -309,35 +312,57 @@ export default function LandingSimulacro() {
       `}</style>
 
       {!enviado ? (
-        <div className="wrap">
-          <style>{`body { font-family: var(--serif); background: #ffffff; color: #202020; }`}</style>
+        <div className="goog-wrap">
+          <link
+            rel="stylesheet"
+            href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap"
+          />
+          <style>{`body { font-family: 'Google Sans', Roboto, Arial, sans-serif; background: #ffffff; color: #202124; }`}</style>
           <div id="login">
-            <div className="logo">
-              <span className="b1">G</span><span className="r">o</span><span className="y">o</span>
-              <span className="b2">g</span><span className="g">l</span><span className="r">e</span>
-            </div>
-            <h1>Una cuenta. Todo Google.</h1>
-            <p className="sub">Inicia seción para acceder a Gmail</p>
+            <div className="goog-card">
+              <svg className="goog-logo" width="24" height="24" viewBox="0 0 48 48">
+                <path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.8 32.7 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.1 8.1 3l6-6C34.6 6.1 29.6 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.7-.4-3.5z" />
+                <path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.5 15.1 18.9 12 24 12c3.1 0 5.9 1.1 8.1 3l6-6C34.6 6.1 29.6 4 24 4 16.3 4 9.7 8.3 6.3 14.7z" />
+                <path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.5 26.7 36 24 36c-5.3 0-9.8-3.3-11.3-8l-6.6 5.1C9.5 39.6 16.2 44 24 44z" />
+                <path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-1 2.8-3.1 5.1-5.9 6.5l6.2 5.2C38.6 37.4 44 31.3 44 24c0-1.3-.1-2.7-.4-3.5z" />
+              </svg>
+              <h1 className="goog-title">Accede a tu cuenta</h1>
+              <p className="goog-sub">Ir a Gmail</p>
 
-            <div className="card">
-              <div className="avatar"></div>
               <form onSubmit={onSubmit} autoComplete="off" noValidate>
-                <div className="field">
-                  <input type="text" placeholder="Correo electrónico" autoComplete="off" />
+                <div className="goog-field">
+                  <label>Correo electrónico o teléfono</label>
+                  <input type="text" autoComplete="off" />
                 </div>
-                <div className="field">
-                  <input type="password" placeholder="Contraseña" autoComplete="new-password" />
+                <div className="goog-field">
+                  <label>Contraseña</label>
+                  <input type="password" autoComplete="new-password" />
                 </div>
-                <button className="btn" type="submit">Iniciar sesión</button>
-                <div className="row">
-                  <label><input type="checkbox" /> No cerrar sesión</label>
-                  <a href="#" onClick={(e) => e.preventDefault()}>¿Necesitas ayuda?</a>
+                <a className="goog-forgot" href="#" onClick={(e) => e.preventDefault()}>
+                  ¿Olvidaste el correo electrónico o la contraseña?
+                </a>
+
+                <p className="goog-note">
+                  ¿Esta no es tu computadora? Usa el modo de invitado para navegar de forma privada.{' '}
+                  <a href="#" onClick={(e) => e.preventDefault()}>Más información para usar el modo de invitado</a>
+                </p>
+
+                <div className="goog-actions">
+                  <button className="goog-link-btn" type="button" onClick={(e) => e.preventDefault()}>
+                    Crear cuenta
+                  </button>
+                  <button className="goog-primary-btn" type="submit">Iniciar sesión</button>
                 </div>
               </form>
             </div>
-
-            <div className="foot"><a href="#" onClick={(e) => e.preventDefault()}>Crear una cuenta</a></div>
-            <div className="svc">GM · DRIVE · YT · MAPS · PLAY · +</div>
+          </div>
+          <div className="goog-page-footer">
+            <select defaultValue="es-419"><option value="es-419">Español (Latinoamérica)</option></select>
+            <nav>
+              <a href="#" onClick={(e) => e.preventDefault()}>Ayuda</a>
+              <a href="#" onClick={(e) => e.preventDefault()}>Privacidad</a>
+              <a href="#" onClick={(e) => e.preventDefault()}>Condiciones</a>
+            </nav>
           </div>
         </div>
       ) : (
