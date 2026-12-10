@@ -5,20 +5,29 @@
 // IMPORTANTE / PRIVACIDAD:
 // Esta página NO captura, NO guarda y NO envía el usuario ni la contraseña.
 // Los inputs no tienen "name" y el componente nunca lee su valor.
-// Al enviar solo se registra el EVENTO 'submit' por token (igual que
-// open/click/report), para medir cuántos funcionarios habrían entregado sus
-// credenciales — sin almacenar credencial alguna (minimización, Ley 19.628).
-// Acto seguido se muestra la pantalla de concientización ampliada.
+// Al CARGAR la página se registra el EVENTO 'click' por token (es el clic en el
+// correo). Al enviar el formulario se registra el EVENTO 'submit' por token
+// (igual que open/click/report), para medir cuántos funcionarios habrían
+// entregado sus credenciales — sin almacenar credencial alguna (minimización,
+// Ley 19.628). Acto seguido se muestra la pantalla de concientización ampliada.
 // ─────────────────────────────────────────────────────────────────────────
-// El login es deliberadamente TOSCO y en Times New Roman: es una señal de
-// alerta para el funcionario, no una réplica convincente de Google.
+// El login es deliberadamente TOSCO: es una señal de alerta para el
+// funcionario, no una réplica convincente de Google.
 
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useParams } from 'next/navigation';
 
-const EVENT_PATH = '/api/track/submit';
+const CLICK_PATH  = '/api/track/click';
+const SUBMIT_PATH = '/api/track/submit';
+
+// Registra un evento por el mismo canal que el pixel de apertura (GET), que ya
+// funciona. Nunca envía usuario/contraseña: solo el token.
+function pingEvento(path: string, t: string) {
+  if (!t) return;
+  new Image().src = `${path}?t=${encodeURIComponent(t)}&_=${Date.now()}`;
+}
 
 function IconWarning() {
   return (
@@ -114,20 +123,14 @@ export default function LandingSimulacro() {
   const token = params?.token || '';
   const [enviado, setEnviado] = useState(false);
 
-  function registrarEvento(t: string) {
-    if (!t) return;
-    const url = EVENT_PATH + '?t=' + encodeURIComponent(t);
-    try {
-      if (navigator.sendBeacon) navigator.sendBeacon(url);
-      else fetch(url, { method: 'GET', keepalive: true, mode: 'no-cors' });
-    } catch {
-      /* silencioso: el aviso se muestra igual */
-    }
-  }
+  // Registra el CLIC apenas carga la landing (esto es lo que faltaba).
+  useEffect(() => {
+    pingEvento(CLICK_PATH, token);
+  }, [token]);
 
   function onSubmit(e: React.FormEvent) {
     e.preventDefault(); // no hay navegación ni envío real de formulario
-    registrarEvento(token); // solo el token, nunca usuario/contraseña
+    pingEvento(SUBMIT_PATH, token); // solo el token, nunca usuario/contraseña
     setEnviado(true);
     window.scrollTo(0, 0);
   }
